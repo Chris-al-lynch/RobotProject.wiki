@@ -1,0 +1,1 @@
+Here I will describe my usage of Django and any interesting things I did with the backend.
