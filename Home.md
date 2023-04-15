@@ -9,7 +9,7 @@ I like robotics.  I wanted to do something with a robot.  I also wanted to learn
 
 ### High Level Component Description
 
-**Docker**
+**Docker**</br>
 Each component will be built and ran in a Docker container.  I chose this because many companies are looking for people who know Docker.  So, I thought it a good idea to learn Docker.  It is quite the interesting tool.  There are five main components.  Each of these components has its own Docker container.  This is described in detail on the [Docker page](https://github.com/Chris-al-lynch/RobotProject/wiki/Docker). 
 
 **Robot Simulator**
