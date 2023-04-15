@@ -5,8 +5,8 @@ This project is educational for me.  I have never written a web application befo
 
 ### What is this project?
 
-I like robotics.  I wanted to do something with a robot.  I also wanted to learn to develop webapps.  So, what better than a webapp that controls a robot.  The initial step will be the basic motor controls.  I will add on from there.  I currently do not have a robot.  So, I will develop a robot simulator that will eventually become a robot.
+I like robotics.  I wanted to do something with a robot.  I also wanted to learn to develop web apps.  So, what better than a web app that controls a robot.  The initial step will be the basic motor controls.  I will add on from there.  I currently do not have a robot.  So, I will develop a robot simulator that will eventually become a robot.
 
 ### High Level Component Description
 
-Each component will be built and ran in a Docker container.  I chose this because many companies are looking for people who know Docker.  So, I thought it a good idea to learn Docker.  It is quite the interesting tool.  There are five main components.  Each of these components has its own Docker container.   
+Each component will be built and ran in a Docker container.  I chose this because many companies are looking for people who know Docker.  So, I thought it a good idea to learn Docker.  It is quite the interesting tool.  There are five main components.  Each of these components has its own Docker container.  This is described in detail on the [Docker page](https://github.com/Chris-al-lynch/RobotProject/wiki/Docker). 
