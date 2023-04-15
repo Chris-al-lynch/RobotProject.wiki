@@ -1,3 +1,12 @@
-Welcome to the RobotProject wiki!
+# Welcome to the RobotProject wiki!
 
-More to come.
+## Introduction
+This project is educational for me.  I have never written a web application before.  I have never used Docker, React, Javascript, or Django before.  This project will help me learn all of these frameworks and tools.  The best way to learn something is to teach it.  So, I will document how everything works in this Wiki.  Normally, I would follow a plan to complete components in a specific order before moving to the next.  However, I am interviewing for jobs.  I am jumping around between components to keep up my skills for different languages.  
+
+### What is this project?
+
+I like robotics.  I wanted to do something with a robot.  I also wanted to learn to develop webapps.  So, what better than a webapp that controls a robot.  The initial step will be the basic motor controls.  I will add on from there.  I currently do not have a robot.  So, I will develop a robot simulator that will eventually become a robot.
+
+### High Level Component Description
+
+Each component will be built and ran in a Docker container.  I chose this because many companies are looking for people who know Docker.  So, I thought it a good idea to learn Docker.  It is quite the interesting tool.  There are five main components.  Each of these components has its own Docker container.   
