@@ -1,0 +1,1 @@
+Detailed information about the implementation of the Robot Interface.
