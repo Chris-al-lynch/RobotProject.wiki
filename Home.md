@@ -12,5 +12,10 @@ I like robotics.  I wanted to do something with a robot.  I also wanted to learn
 **Docker**
 Each component will be built and ran in a Docker container.  I chose this because many companies are looking for people who know Docker.  So, I thought it a good idea to learn Docker.  It is quite the interesting tool.  There are five main components.  Each of these components has its own Docker container.  This is described in detail on the [Docker page](https://github.com/Chris-al-lynch/RobotProject/wiki/Docker). 
 
-**Simulator**
-This component is the robot simulator.  It will simulate the robot.  This component will be written in C++, and it will be built using CMake to show that I know CMake.  To start, the simulator will be implemented in a docker container.  Once I'm happy with the progress of everything else, this component will be moved to a Rhaspberry Pi where it will write to real registers and LEDs will be used to simulate motors being on and off.  Finally, I will build a real robot using the Rhaspberry Pi.  On the Robot page, 
+**Robot Simulator**
+This component is the robot simulator.  It will simulate the robot.  This component will be written in C++, and it will be built using CMake to show that I know CMake.  To start, the simulator will be implemented in a docker container.  Once I'm happy with the progress of everything else, this component will be moved to a Rhaspberry Pi where it will write to real registers and LEDs will be used to simulate motors being on and off.  Finally, I will build a real robot using the Rhaspberry Pi.  On the [Robot page](https://github.com/Chris-al-lynch/RobotProject/wiki/Robot), you will find detailed information about the implementation of the CMake files and C++ code.
+
+**Robot Interface**
+This component is the interface between the web application and the robot.  It will receive instructions from the web application, build a message and send it to the robot using TCP/IP communication with proper error handling and implementation.  I wanted to have both Java and C++ in this project so that I can show off my skills in the major languages that I know, so this component will be implemented in Java. You can find detailed descriptions of the implementation of the Robot Interface on the Robot Interface Page.  
+
+ 
