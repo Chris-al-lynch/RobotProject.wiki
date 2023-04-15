@@ -1,1 +1,21 @@
-Talk about Docker stuff.
+# Intro to Docker  
+
+When I started this project, I really had no idea what Docker was.  All I knew is that companies were looking for people that knew how to use Docker.  So, I jumped on the web and started learning.  I prefer to learn from documentation.  I went to the Docker website and read the documentation and went through the tutorials.  Docker has a lot of documentation which was quite helpful.  I recommend everyone start there when learning Docker.  Follow their tutorials all the way through.  They are quite helpful as well.  That is where I learned 80% to 90% of the information to setup my containers.
+
+**What is Docker?**
+Docker is a way to build and run your code in an isolated environment.  I like to describe it as a "dumbed down" virtual machine.  The cool thing is the speed at which you can set up an container is much faster than a virtual machine.  You can reload everything from scratch in seconds to minutes depending on what needs to be done.  That is much faster than a virtual machine.  My Docker usage, knowledge and experience is isolated to Linux images running on a Linux OS.  One negative I found is that loading images was slower than just running different processes in my native Linux environment.  It it wasn't for the fact that I needed to learn Docker, I would not have used it.  I would have just developed 4 different processes (webapp server, backend server, robot interface server, and the robot simulator) with the MySQL server running on my Linux machine.  This would have cut out the load time and testing would have been much faster.  However with Docker, I am able to simulate like all of my processes as well as the MySQL service are all running on different hardware using the network to communicate.
+
+## My Usage of Docker
+
+As I mentioned above, I have 5 different Docker containers.  I tied all of the containers together so that when you look at them, they are labeled "robot/<container name>".  This lets me know that the containers at which I am looking are for my robot project.  I will describe each container below.  I used docker compose to bring up all of my containers together.  This requires a docker-compose.yml file.  You can take a look at mine <[docker-compose.yml](https://github.com/Chris-al-lynch/RobotProject/blob/main/docker-compose.yml)>.  In the .yml file, they use indentions similar to Python.  Each sub-piece must be indented.  So, there are 2 main components to my docker-compose.yml file.  The services and the volumes.  You could also add networks at this level if you want to define your own networks.  Docker adds networks automatically using your container names as the network address.  For example, I have a container named "mysql".  Any of my other containers can access the mysql container using the address "mysql".  The backend address is "backend".  When the webapp needs to send a message to the backend, it uses: "http://backend:8888" as the address.
+
+### Volumes  
+Defining a volume is not always necessary.  You can use the default location for the volumes without defining any.  However, every time you reload the image, the data in the database will be deleted.  If you want the data to be persistent, you need to define a volume and point it somewhere on your computer.
+
+### Services
+
+The services describes each of the containers for your project.  I will describe each below.
+
+**simulator**  
+This container runs the simulator.  The IP address for the simulator is "simulator" and the port is "6666".  The build section shows that I am using a dockerfile in the simulator directory.  When I use "docker compose up", Docker will use simulator/Dockerfile.simulator to build the image.  The args: field tells Docker to use those values for those variables in Dockerfile.simulator.  The healthcheck: field is an interesting one.  You don't see this in most examples.  It allows you to verify that the container is in the state you want it in before it says everything is good.  This should be common practice for all containers.  I didn't find out about healthcheck until I was lear
+
