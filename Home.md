@@ -10,7 +10,7 @@ I like robotics.  I wanted to do something with a robot.  I also wanted to learn
 ### High Level Component Description
 
 **Docker**  
-Each component will be built and ran in a Docker container.  I chose this because many companies are looking for people who know Docker.  So, I thought it a good idea to learn Docker.  It is quite the interesting tool.  There are five main components.  Each of these components has its own Docker container.  This is described in detail on the [Docker page](https://github.com/Chris-al-lynch/RobotProject/wiki/Docker). 
+Each component will be built and ran in a Docker container.  I chose this because many companies are looking for people who know Docker.  So, I thought it a good idea to learn Docker.  It is quite the interesting tool.  There are five main components.  Each of these components has its own Docker container.  I did a few interesting things with Docker.  This is described in detail on the [Docker page](https://github.com/Chris-al-lynch/RobotProject/wiki/Docker). 
 
 **Robot Simulator**  
 This component is the robot simulator.  It will simulate the robot.  This component will be written in C++, and it will be built using CMake to show that I know CMake.  To start, the simulator will be implemented in a docker container.  Once I'm happy with the progress of everything else, this component will be moved to a Rhaspberry Pi where it will write to real registers and LEDs will be used to simulate motors being on and off.  Finally, I will build a real robot using the Rhaspberry Pi.  On the [Robot page](https://github.com/Chris-al-lynch/RobotProject/wiki/Robot), you will find detailed information about the implementation of the CMake files and C++ code.
@@ -24,3 +24,5 @@ This component is the storage for the web application.  The Backend component wi
 **Backend**  
 This is the server the web application uses to store data in the database.  This component is written in Python using the Django framework for communicating with the web application.  I thought this would be a great opportunity to incorporate Python into the project since I know Python quite well.  Unfortunately, Django does most of the work, so there was not much Python to be written.  Either way, I will describe how Django works and any interesting things I discovered on the [Backend page](https://github.com/Chris-al-lynch/RobotProject/wiki/Backend).
 
+**Web Application**  
+This component is the front-end of the entire project.  This is the user interface.  I have never developed a web application before.  I had a lot of learning to do.  I was told that React was a popular framework used by many companies, so I chose React as the framework.  This is all new stuff to me, so I will describe in detail how I implemented the front-end using React on the Web Application page.
