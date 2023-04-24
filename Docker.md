@@ -14,14 +14,22 @@ As I mentioned above, I have 5 different Docker containers.  I tied all of the c
 ### Dockerfile and docker-compose.yml
 If you want to automate everything, then learning how to write a Dockerfile will be useful.  This page: [Dockerfile](https://docs.docker.com/engine/reference/builder) will be quite useful when learning how to write your own Dockerfile.  Take what you have from the tutorial and read through the documentation for the Dockerfile.
 
-If you have a complicated environment with multiple containers that you want to start all at once, you may want to use docker compose.  I have a really good [docker-compose.yml](https://github.com/Chris-al-lynch/RobotProject/blob/main/docker-compose.yml) file. -----To Be Continued----
+If you have a complicated environment with multiple containers that you want to start all at once, you may want to use docker compose.  I have a really good [docker-compose.yml](https://github.com/Chris-al-lynch/RobotProject/blob/main/docker-compose.yml) file. I decided to use a combination of Dockerfiles and docker-compose.yml. Using the docker-compose.yml file, I can type 'docker compose up', and all my containers are started automatically.  No further intervention is required.  Also, I was able to add the health check with the dependencies in the .yml file which allows me to start everything in a specific order.  I will try to explain how everything works below.
+
+Here are the different components of the docker-compose.yml files and why they are there.
 
 ### Volumes  
 Defining a volume is not always necessary.  You can use the default location for the volumes without defining any.  However, every time you reload the image, the data in the database will be deleted.  If you want the data to be persistent, you need to define a volume and point it somewhere on your computer.
 
 ### Services
 
-The services describes each of the containers for your project.  I will describe each below.
+The services describes each of the containers for your project.  For the most part, the services all look the same.  There are some minor differences which I will explain.
+
+**image**  
+Each service has an image.  This will be the name of the image.  You will see that I start all of my image names with 'robot/'.  I do this to show they are all tied together.  If you have multiple Docker environments running on the same server, tying them together with this naming convention will make things easier for you.
+
+**build**  
+This 
 
 **simulator**  
 This container runs the simulator.  The IP address for the simulator is "simulator" and the port is "6666".  The build section shows that I am using a dockerfile in the simulator directory.  When I use "docker compose up", Docker will use simulator/Dockerfile.simulator to build the image.  The args: field tells Docker to use those values for those variables in Dockerfile.simulator.  The healthcheck: field is an interesting one.  You don't see this in most examples.  It allows you to verify that the container is in the state you want it in before it says everything is good.  This should be common practice for all containers.  I didn't find out about healthcheck until I was lear
