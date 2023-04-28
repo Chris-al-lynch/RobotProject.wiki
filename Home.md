@@ -1,11 +1,13 @@
 # Welcome to the RobotProject wiki!
 
 ## Introduction
-This project is educational for me.  I have never written a web application before.  I have never used Docker, React, Javascript, or Django before.  This project will help me learn all of these frameworks and tools.  The best way to learn something is to teach it.  So, I will document how everything works in this Wiki.  Normally, I would follow a plan to complete components in a specific order before moving to the next.  However, I am interviewing for jobs.  I am jumping around between components to keep up my skills for different languages.  
+This project is educational for me.  I have never written a web application before.  I have never used Docker, React, Javascript, or Django before.  This project will help me learn all of these frameworks and tools.  The best way to learn something is to teach it.  So, I will document how everything works in this Wiki.  I will be demonstrating some advanced concepts in C++ and Java.  I will describe these concepts and point to the examples in the code.  Hopefully, I can help one or more people understand these concepts better and use them in their code.  
+
+Normally, I would follow a plan to complete components in a specific order before moving to the next.  However, I am interviewing for jobs.  I am jumping around between components to keep up my skills for different languages.
 
 ### What is this project?
 
-I like robotics.  I wanted to do something with a robot.  I also wanted to learn to develop web apps.  So, what better than a web app that controls a robot.  The initial step will be the basic motor controls.  I will add on from there.  I currently do not have a robot.  So, I will develop a robot simulator that will eventually become a robot.
+I like robotics.  I wanted to do something with a robot.  I also wanted to learn to develop web apps.  So, what better than a web app that controls a robot.  The initial step will be the basic motor controls.  I will add on from there.  I currently do not have a robot.  So, I will develop a robot simulator that will eventually become a robot.  My goal is to have this be an ongoing evolving project.  I will start with the simulator.  Eventually, I want to move the simulator from a Docker container to a Raspberry Pi.  Then, I will eventually (hopefully) build a robot around the Raspberry Pi.  
 
 ### High Level Component Description
 
@@ -13,7 +15,7 @@ I like robotics.  I wanted to do something with a robot.  I also wanted to learn
 Each component will be built and ran in a Docker container.  I chose this because many companies are looking for people who know Docker.  So, I thought it a good idea to learn Docker.  It is quite the interesting tool.  There are five main components.  Each of these components has its own Docker container.  I did a few interesting things with Docker.  This is described in detail on the [Docker page](https://github.com/Chris-al-lynch/RobotProject/wiki/Docker). 
 
 **Robot Simulator**  
-This component is the robot simulator.  It will simulate the robot.  This component will be written in C++, and it will be built using CMake to show that I know CMake.  To start, the simulator will be implemented in a docker container.  Once I'm happy with the progress of everything else, this component will be moved to a Rhaspberry Pi where it will write to real registers and LEDs will be used to simulate motors being on and off.  Finally, I will build a real robot using the Rhaspberry Pi.  On the [Robot page](https://github.com/Chris-al-lynch/RobotProject/wiki/Robot), you will find detailed information about the implementation of the CMake files and C++ code.
+This component is the robot simulator.  It will simulate the robot.  This component will be written in C++, and it will be built using CMake to show that I know CMake.  To start, the simulator will be implemented in a docker container.  Once I'm happy with the progress of everything else, this component will be moved to a Raspberry Pi where it will write to real registers and LEDs will be used to simulate motors being on and off.  Finally, I will build a real robot using the Raspberry Pi.  On the [Robot page](https://github.com/Chris-al-lynch/RobotProject/wiki/Robot), you will find detailed information about the implementation of the CMake files and C++ code.
 
 **Robot Interface**  
 This component is the interface between the web application and the robot.  It will receive instructions from the web application, build a message and send it to the robot using TCP/IP communication with proper error handling and implementation.  I wanted to have both Java and C++ in this project so that I can show off my skills in the major languages that I know, so this component will be implemented in Java. You can find detailed descriptions of the implementation of the Robot Interface on the [Robot Interface page](https://github.com/Chris-al-lynch/RobotProject/wiki/Robot-Interface).  
