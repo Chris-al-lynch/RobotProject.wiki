@@ -20,16 +20,23 @@ Here are the different components of the docker-compose.yml files and why they a
 
 ### Volumes  
 Defining a volume is not always necessary.  You can use the default location for the volumes without defining any.  However, every time you reload the image, the data in the database will be deleted.  If you want the data to be persistent, you need to define a volume and point it somewhere on your computer.
+NOTE: I think I may have a problem with my volume configuration.  I believe my database is being deleted when I delete the image which is not what should be happening with a volume configured.  I will debug this and remove this not when I prove it is working.
 
 ### Services
 
 The services describes each of the containers for your project.  For the most part, the services all look the same.  There are some minor differences which I will explain.
 
 **image**  
-Each service has an image.  This will be the name of the image.  You will see that I start all of my image names with 'robot/'.  I do this to show they are all tied together.  If you have multiple Docker environments running on the same server, tying them together with this naming convention will make things easier for you.
+Each service has an image.  This will be the name of the image you want to use for the container.  You will see that I start all of my image names with 'robot/'.  I do this to show they are all tied together.  If you have multiple Docker environments running on the same server, tying them together with this naming convention will make things easier for you.  I believe I learned how to do this towards the end of the Docker getting started tutorial.
 
 **build**  
-This 
+The build element specifies the build configuration for creating the container image from source.  You can find everything you want to know about the build element [here](https://github.com/compose-spec/compose-spec/blob/master/build.md#build-definition).  For my usage, I am using a Dockerfile to build each image.  My context is the current directory which is why you see "." for each context.  I then specify the path to the Dockerfile using the dockerfile element.  If there are any arguments you want to pass to the Dockerfile, you can use the 'args' element as I did with the mysql service.  The format of an argument is ' - \<VARIABLE USED IN DOCKERFILE\>=\<value of variable used in dockerfile\>'.
+
+**ports**  
+By default, the network address is the name of the service.  So, the network address for the simulator container is "simulator".  The network address for the mysql container is "mysql".  For simplicity, I like to use the default addresses.  I specify the ports I want to use for these addresses with the ports element.  You can look [here](https://github.com/compose-spec/compose-spec/blob/master/spec.md#ports) for a long description of everything you can configure with the ports element.  I like to keep networks simple if I can, so I won't use most of the functionality of the ports element.  You will notice that I use \<portNumber:portNumber\>.  The first number is the one seen from your computer system, also known as the host.  The second number is the port number seen in the container.  If you just add one port, then you are just identifying the port for used in the container and won't be able to access the container from your computer.  I like to keep them both the same, but it is not necessary.
+
+**healthcheck**  
+The healthcheck element is used to monitor the health of the container.  You define what "healthy" means.  For the mysql service, I defined "healthy" to be a successful ping of the mysql server.  You can add a timeout and some number of retries.  You will see an extra long time in the mysql service that I defined.  My mysql container takes forever to load.  Part of this is due to the initialization of the database that I am doing just for educational purposes.  When the database is being loaded, it temporarily starts the server, then initializes the database, then stops the server again.  Some more configuration stuff is done, then it starts the server for production.  This all takes somewhere between 5 and 10 minutes on my system for some reason.  I was failing the healthcheck when I used a 30 second timeout with 10 retries.  I just double both number to make sure it always works unless it fails.  I did  not want to take the time to figure out what the correct number will be.
 
 **simulator**  
 This container runs the simulator.  The IP address for the simulator is "simulator" and the port is "6666".  The build section shows that I am using a dockerfile in the simulator directory.  When I use "docker compose up", Docker will use simulator/Dockerfile.simulator to build the image.  The args: field tells Docker to use those values for those variables in Dockerfile.simulator.  The healthcheck: field is an interesting one.  You don't see this in most examples.  It allows you to verify that the container is in the state you want it in before it says everything is good.  This should be common practice for all containers.  I didn't find out about healthcheck until I was lear
